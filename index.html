@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的 GitHub Pages 测试页</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #e2e8f0;
+      padding: 20px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      color: #38bdf8;
+    }
+    p {
+      margin: 0 0 24px;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #38bdf8;
+      color: #0f172a;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    button:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    #status {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #94a3b8;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 部署成功</h1>
+    <p>如果你能看到这个页面，说明 GitHub Pages 已经正常工作。</p>
+    <button onclick="testClick()">点我测试交互</button>
+    <div id="status">等待点击...</div>
+  </div>
+
+  <script>
+    function testClick() {
+      const status = document.getElementById('status');
+      const now = new Date().toLocaleString('zh-CN');
+      status.textContent = '交互正常 ✅ 当前时间：' + now;
+    }
+  </script>
+</body>
+</html>
