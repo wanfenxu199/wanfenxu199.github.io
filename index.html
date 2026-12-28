@@ -1,82 +1,69 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的 GitHub Pages 测试页</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: #e2e8f0;
-      padding: 20px;
-    }
-    .card {
-      max-width: 560px;
-      width: 100%;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 18px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 28px;
-      color: #38bdf8;
-    }
-    p {
-      margin: 0 0 24px;
-      line-height: 1.7;
-      color: #cbd5e1;
-    }
-    button {
-      border: none;
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      background: #38bdf8;
-      color: #0f172a;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    button:hover {
-      background: #7dd3fc;
-      transform: translateY(-2px);
-    }
-    button:active {
-      transform: translateY(0);
-    }
-    #status {
-      margin-top: 18px;
-      font-size: 14px;
-      color: #94a3b8;
-      min-height: 20px;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 元旦 · 密信与福袋</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="card">
-    <h1>🎉 部署成功</h1>
-    <p>如果你能看到这个页面，说明 GitHub Pages 已经正常工作。</p>
-    <button onclick="testClick()">点我测试交互</button>
-    <div id="status">等待点击...</div>
+  <div class="wrap">
+    <section class="card">
+      <h1>🎆 2027 元旦快乐</h1>
+      <p class="sub" id="countdownSub">距离 2027 年元旦还有：</p>
+      <div class="count-grid">
+        <div class="count-item"><div class="count-num" id="d">--</div><div class="count-label">天</div></div>
+        <div class="count-item"><div class="count-num" id="h">--</div><div class="count-label">时</div></div>
+        <div class="count-item"><div class="count-num" id="m">--</div><div class="count-label">分</div></div>
+        <div class="count-item"><div class="count-num" id="s">--</div><div class="count-label">秒</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>💌 定向密信</h2>
+      <p class="sub">浏览器本地 AES 加密，把链接发给指定的人，输入暗号后解密查看。</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabEncrypt" type="button">写信加密</button>
+        <button class="tab-btn" id="tabDecrypt" type="button">读信解密</button>
+      </div>
+
+      <div id="encryptPanel">
+        <textarea id="plainText" placeholder="写下想对 TA 说的话..."></textarea>
+        <input id="encryptPass" type="password" placeholder="设置暗号（通过别的渠道告诉对方）" autocomplete="off" />
+        <button class="primary" id="btnGenerate" type="button">生成密信链接</button>
+        <div class="result-box" id="linkResult">
+          <div id="linkText"></div>
+          <button class="copy-btn" id="btnCopy" type="button">复制链接</button>
+        </div>
+        <p class="hint">暗号不要和链接放在同一条消息里；密文在 URL 的 # 后面，不会发给服务器。</p>
+      </div>
+
+      <div id="decryptPanel" hidden>
+        <input id="cipherInput" type="text" placeholder="密文会自动读取，也可以手动粘贴" autocomplete="off" />
+        <input id="decryptPass" type="password" placeholder="输入对方告诉你的暗号" autocomplete="off" />
+        <button class="primary" id="btnDecrypt" type="button">解密查看</button>
+        <div class="decrypted" id="decryptedBox"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🧧 抽福袋 / 求一支签</h2>
+      <p class="sub">点一下抽一支 2027 新年签，上上签、下签都有，纯属娱乐。</p>
+      <div class="fortune-box">
+        <div class="fortune-level" id="fortuneLevel">未抽签</div>
+        <div class="fortune-text" id="fortuneText">点击下方按钮，看看 2027 的运气。</div>
+      </div>
+      <button class="primary" id="btnFortune" type="button" style="margin-top:14px;">抽一支新年签</button>
+      <p class="hint">抽到下签也别慌，翻身就是上上签。</p>
+    </section>
   </div>
 
-  <script>
-    function testClick() {
-      const status = document.getElementById('status');
-      const now = new Date().toLocaleString('zh-CN');
-      status.textContent = '交互正常 ✅ 当前时间：' + now;
-    }
-  </script>
+  <!-- 现成开源库 -->
+  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.2.0/crypto-js.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- 自己的模块 -->
+  <script src="crypto.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
