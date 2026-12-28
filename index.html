@@ -21,7 +21,7 @@
 
     <section class="card">
       <h2>💌 定向密信</h2>
-      <p class="sub">浏览器本地 AES 加密，把链接发给指定的人，输入暗号后解密查看。</p>
+      <p class="sub">浏览器本地 AES 加密，生成专属链接，对方输入暗号后解密查看。</p>
 
       <div class="tabs">
         <button class="tab-btn active" id="tabEncrypt" type="button">写信加密</button>
@@ -36,7 +36,7 @@
           <div id="linkText"></div>
           <button class="copy-btn" id="btnCopy" type="button">复制链接</button>
         </div>
-        <p class="hint">暗号不要和链接放在同一条消息里；密文在 URL 的 # 后面，不会发给服务器。</p>
+        <p class="hint">暗号别和链接放同一条消息；密文在 # 后面，不会上传服务器。</p>
       </div>
 
       <div id="decryptPanel" hidden>
@@ -48,21 +48,19 @@
     </section>
 
     <section class="card">
-      <h2>🧧 抽福袋 / 求一支签</h2>
-      <p class="sub">点一下抽一支 2027 新年签，上上签、下签都有，纯属娱乐。</p>
+      <h2>🧧 新年福袋 · 求一支签</h2>
+      <p class="sub">抽一支 2027 新年签，含签号、吉凶、宜忌与批语，纯属娱乐。</p>
       <div class="fortune-box">
         <div class="fortune-level" id="fortuneLevel">未抽签</div>
-        <div class="fortune-text" id="fortuneText">点击下方按钮，看看 2027 的运气。</div>
+        <div class="fortune-text" id="fortuneText">点击下方按钮，看看 2027 的运势。</div>
       </div>
       <button class="primary" id="btnFortune" type="button" style="margin-top:14px;">抽一支新年签</button>
-      <p class="hint">抽到下签也别慌，翻身就是上上签。</p>
+      <p class="hint">下签不代表真倒霉，提醒自己少踩坑而已。</p>
     </section>
   </div>
 
-  <!-- 现成开源库 -->
-  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.2.0/crypto-js.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <!-- 自己的模块 -->
+  <!-- 只保留一个本地加密库 -->
+  <script src="libs/crypto-js.min.js"></script>
   <script src="crypto.js"></script>
   <script src="main.js"></script>
 </body>

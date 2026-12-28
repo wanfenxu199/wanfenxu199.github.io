@@ -40,7 +40,7 @@
 
   btnGenerate.addEventListener('click', () => {
     if (typeof CryptoJS === 'undefined') {
-      alert('加密库未加载成功，请检查网络后刷新页面。');
+      alert('本地 crypto-js 未加载成功，请检查 libs/crypto-js.min.js 是否存在。');
       return;
     }
 
@@ -56,9 +56,7 @@
       const cipher = CryptoJS.AES.encrypt(text, pass).toString();
       const encoded = toBase64Url(cipher);
       const baseUrl = location.origin + location.pathname;
-      const fullLink = baseUrl + '#read=' + encoded;
-
-      linkText.textContent = fullLink;
+      linkText.textContent = baseUrl + '#read=' + encoded;
       linkResult.classList.add('show');
     } catch (err) {
       alert('生成失败：' + err.message);
@@ -89,7 +87,7 @@
 
   btnDecrypt.addEventListener('click', () => {
     if (typeof CryptoJS === 'undefined') {
-      alert('解密库未加载成功，请检查网络后刷新页面。');
+      alert('本地 crypto-js 未加载成功，请检查 libs/crypto-js.min.js 是否存在。');
       return;
     }
 
@@ -115,8 +113,8 @@
       decryptedBox.textContent = '💌 解密内容：\n\n' + result;
       decryptedBox.classList.add('show');
 
-      if (typeof confetti === 'function') {
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+      if (typeof window.launchConfetti === 'function') {
+        window.launchConfetti(40);
       }
     } catch (err) {
       decryptedBox.textContent = '解密失败：密文格式异常或暗号错误。';
@@ -124,7 +122,6 @@
     }
   });
 
-  // 读取 URL hash：#read=xxxx
   function checkHash() {
     const hash = location.hash || '';
     if (hash.startsWith('#read=')) {
