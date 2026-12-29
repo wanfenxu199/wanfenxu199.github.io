@@ -30,7 +30,7 @@
 
       <div id="encryptPanel">
         <textarea id="plainText" placeholder="写下想对 TA 说的话..."></textarea>
-        <input id="encryptPass" type="password" placeholder="设置暗号（通过别的渠道告诉对方）" autocomplete="off" />
+        <input id="encryptPass" type="text" placeholder="输入暗号" autocomplete="off"            autocapitalize="off" autocorrect="off" spellcheck="false">
         <button class="primary" id="btnGenerate" type="button">生成密信链接</button>
         <div class="result-box" id="linkResult">
           <div id="linkText"></div>
@@ -41,7 +41,7 @@
 
       <div id="decryptPanel" hidden>
         <input id="cipherInput" type="text" placeholder="密文会自动读取，也可以手动粘贴" autocomplete="off" />
-        <input id="decryptPass" type="password" placeholder="输入对方告诉你的暗号" autocomplete="off" />
+        <input id="decryptPass" type="text" placeholder="输入对方告诉你的暗号" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
         <button class="primary" id="btnDecrypt" type="button">解密查看</button>
         <div class="decrypted" id="decryptedBox"></div>
       </div>
